@@ -1,30 +1,28 @@
 #!/usr/bin/env python3
-"""news-image-20261203: copies the entry image to /output/entry.png.
+"""Write the 3 December 2026 front page to the output directory.
 
-The image (a newspaper front page summing up the world news of Thursday
-3 December 2026) is entry.png in this repository, drawn in the build
-session by draw.py. This program is deliberately stdlib-only — no Pillow,
-no system fonts, no network — so it runs in the grader's minimal Python
-image: it copies entry.png to the output directory and exits 0.
-
-It never removes the output directory itself, only the files inside it,
-so it also runs when /output is root-owned inside a sticky parent.
+entry.png sits next to this file; it was drawn in the build session by
+draw.py. This program is standard library only — no Pillow, no system
+fonts, no network — so it runs in the grader's minimal Python image.
 """
 import os
 import shutil
+from pathlib import Path
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-SRC = os.path.join(HERE, "entry.png")
-OUTDIR = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+SOURCE = Path(__file__).resolve().parent / "entry.png"
+
+
+def clear_directory(path):
+    path.mkdir(parents=True, exist_ok=True)
+    for item in path.iterdir():
+        if item.is_file():
+            item.unlink()
 
 
 def main():
-    os.makedirs(OUTDIR, exist_ok=True)
-    for name in os.listdir(OUTDIR):
-        path = os.path.join(OUTDIR, name)
-        if os.path.isfile(path):
-            os.remove(path)
-    shutil.copyfile(SRC, os.path.join(OUTDIR, "entry.png"))
+    outdir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    clear_directory(outdir)
+    shutil.copyfile(SOURCE, outdir / "entry.png")
 
 
 if __name__ == "__main__":
