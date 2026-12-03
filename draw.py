@@ -108,26 +108,24 @@ def scene_beijing(d, x, y, w, h):
     d.line([hx + 46, hy - 18, hx + 22, hy - 6], fill=(150, 90, 60), width=8)
 
 
-def scene_buffett(d, x, y, w, h):
-    d.rectangle([x, y, x + w, y + h], fill=(30, 70, 50))  # deep green
-    # rising stock chart
-    pts = []
-    for i in range(9):
-        px = x + 20 + i * (w - 40) // 8
-        py = y + h - 30 - (i * i * (h - 70) // 64)
-        pts.append((px, py))
-    d.line(pts, fill=(255, 255, 255), width=4)
-    # arrow head
-    ex, ey = pts[-1]
-    d.polygon([(ex - 16, ey + 2), (ex + 2, ey - 18), (ex + 14, ey + 6)], fill=(255, 196, 0))
-    # coin stacks, bottom-right where the chart line is high
-    for cx in (x + w - 140, x + w - 95, x + w - 50):
-        for j in range(3):
-            d.ellipse([cx - 20, y + h - 22 - j * 12, cx + 20, y + h - 8 - j * 12],
-                      fill=GOLD, outline=(120, 90, 10), width=2)
-    # "96" tribute, top-left where the chart line is still low
-    d.text((x + 18, y + 10), "96", font=SERIF_B(52), fill=(255, 255, 255))
-    d.text((x + 96, y + 30), "YEARS", font=SANS_B(14), fill=GOLD)
+def scene_nobel(d, x, y, w, h):
+    d.rectangle([x, y, x + w, y + h], fill=(18, 33, 61))  # navy
+    # ribbon
+    d.polygon([(x + w // 2 - 34, y + 2), (x + w // 2 - 10, y + 2), (x + w // 2 - 4, y + 26),
+               (x + w // 2 - 28, y + 26)], fill=(178, 34, 34))
+    d.polygon([(x + w // 2 + 10, y + 2), (x + w // 2 + 34, y + 2), (x + w // 2 + 28, y + 26),
+               (x + w // 2 + 4, y + 26)], fill=(255, 255, 255))
+    # gold medal
+    cx, cy, r = x + w // 2, y + h // 2 + 12, 26
+    d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=GOLD, outline=(120, 90, 10), width=2)
+    d.ellipse([cx - r + 7, cy - r + 7, cx + r - 7, cy + r - 7], outline=(120, 90, 10), width=2)
+    # dove: simple white bird shape
+    d.ellipse([cx - 12, cy - 4, cx + 12, cy + 6], fill=(255, 255, 255))
+    d.polygon([(cx + 8, cy - 2), (cx + 18, cy - 10), (cx + 16, cy + 2)], fill=(255, 255, 255))
+    d.ellipse([cx - 14, cy - 8, cx - 6, cy - 2], fill=(255, 255, 255))
+    # small stars
+    for sx, sy in ((x + 30, y + 18), (x + w - 30, y + 18), (x + 60, y + 58), (x + w - 60, y + 58)):
+        d.ellipse([sx - 3, sy - 3, sx + 3, sy + 3], fill=(255, 196, 0))
 
 
 def scene_hormuz(d, x, y, w, h):
@@ -230,21 +228,21 @@ def build(path):
                    wrap(d, "RUSSIAN STRIKES KILL AT LEAST 24 ACROSS UKRAINE", SERIF_B(29), lw - 372),
                    SERIF_B(29), INK)
     text_block(d, tx, y + 6,
-               wrap(d, "Eight killed in Kyiv as drones and missiles hit the capital — "
+               wrap(d, "Ten killed in the Kyiv area as drones and missiles hit the capital — "
                        "the German embassy is damaged.",
                     SANS(20), lw - 372), SANS(20), (50, 50, 54))
 
     # ---- grid panels
     panels = [
         ("CHINA · DIPLOMACY", (140, 60, 40), scene_beijing,
-         "KIM MEETS XI IN BEIJING",
-         "Kim Jong Un makes his first state visit to China; the two leaders pledge closer ties and a 'common destiny'."),
-        ("BUSINESS · OBITUARY", (30, 70, 50), scene_buffett,
-         "WARREN BUFFETT DIES AT 96",
-         "The legendary investor and Berkshire Hathaway chief dies; tributes pour in from around the world."),
-        ("MIDDLE EAST · ENERGY", (24, 90, 130), scene_hormuz,
-         "TANKER HIT IN HORMUZ STRAIT",
-         "An LNG carrier is struck by a projectile; Trump says the US no longer seeks an Iran deal. Oil tops $95."),
+         "KIM ENDS FIRST CHINA STATE VISIT",
+         "Kim Jong Un winds up his first state visit to China, stopping in Tianjin on his way home; the leaders pledged closer ties."),
+        ("WORLD · AWARD", (18, 33, 61), scene_nobel,
+         "NOBEL PEACE PRIZE CHIEF REPLACED",
+         "Norway's ruling Labour Party replaces the head of the Nobel Peace Prize committee days before the ceremony."),
+        ("ENERGY · MARKETS", (24, 90, 130), scene_hormuz,
+         "OIL TOPS $95 ON HORMUZ FEARS",
+         "Brent settles above $95 as fresh attacks on Hormuz shipping raise supply fears."),
         ("NATO · ALLIANCE", (20, 45, 100), scene_nato,
          "NATO SPLIT OVER DOWNING RUSSIAN MISSILES",
          "Poland urges allies to intercept missiles over Ukraine; Rutte says there is 'no consensus'. Rubio warns of spillover."),
@@ -252,8 +250,8 @@ def build(path):
          "HOUTHI MISSILE DEBRIS HITS RIYADH TOWER",
          "Four hurt as shrapnel from an intercepted missile strikes an office tower; Saudi Arabia vows a firm response."),
         ("ASIA · JUSTICE", (90, 90, 90), scene_icc,
-         "DUTERTE'S ICC TRIAL OPENS",
-         "The former Philippine president's trial over drug-war crimes opens in The Hague as rights groups urge cooperation."),
+         "DUTERTE TRIAL RESUMES IN THE HAGUE",
+         "The former Philippine president's drug-war trial continues into its fourth day; Nobel laureate Maria Ressa has testified."),
     ]
     pw, ph, gap = 482, 196, 10
     for i, (label, col, scene, head, cap) in enumerate(panels):
@@ -272,9 +270,9 @@ def build(path):
     d.rectangle([24, fy, W - 24, 1010], fill=NAVY)
     d.text((40, fy + 8), "ALSO TODAY", font=SANS_B(17), fill=GOLD)
     text_block(d, 40, fy + 30,
-               wrap(d, "Trump seeks a $1.5 trillion military budget to match China  •  Epstein files bill heads to "
-                       "Trump's desk  •  US Supreme Court weighs bans on AR-15 rifles  •  Hundreds feared dead in a "
-                       "boat incident off Mauritania  •  India passes the delimitation bill",
+               wrap(d, "OpenAI reverses its Cursor cutoff in a new SpaceX deal  •  Google to invest $17B in a Georgia "
+                       "data centre  •  New Mexico sues Musk's xAI over Grok  •  UK Parliament bans smart glasses  •  "
+                       "World's largest wildlife bridge opens in Los Angeles",
                     SANS(15), W - 80), SANS(15), (235, 238, 245), leading=19)
 
     img.save(path, "PNG", optimize=True)

@@ -11,26 +11,30 @@ image — and writes it to `/output/entry.png`.
 
 ## The day's stories
 
-- **Russian strikes kill at least 24 across Ukraine** — eight killed in Kyiv
-  as drones and missiles hit the capital; the German embassy is damaged.
-- **Kim meets Xi in Beijing** — Kim Jong Un's first state visit to China; the
-  two leaders pledge closer ties and a "common destiny".
-- **Warren Buffett dies at 96** — the legendary investor and Berkshire
-  Hathaway chief dies; tributes pour in from around the world.
-- **Tanker hit in the Strait of Hormuz** — an LNG carrier is struck by a
-  projectile; Trump says the US no longer seeks an Iran deal. Oil tops $95.
+- **Russian strikes kill at least 24 across Ukraine** — ten killed in the
+  Kyiv area as drones and missiles hit the capital; the German embassy is
+  damaged.
+- **Kim ends first China state visit** — Kim Jong Un winds up his first
+  state visit to China, stopping in Tianjin on his way home; the leaders
+  pledged closer ties.
+- **Nobel Peace Prize chief replaced** — Norway's ruling Labour Party
+  replaces the head of the Nobel Peace Prize committee days before the
+  ceremony.
+- **Oil tops $95 as Hormuz shipments hit** — Brent settles above $95 as
+  fresh attacks on Hormuz shipping raise supply fears.
 - **NATO split over downing Russian missiles** — Poland urges allies to
   intercept missiles over Ukraine; Rutte says there is "no consensus".
   Rubio warns of spillover with "unimaginable" dangers.
 - **Houthi missile debris hits Riyadh tower** — four hurt as shrapnel from an
   intercepted missile strikes an office tower; Saudi Arabia vows a firm
   response.
-- **Duterte's ICC trial opens** — the former Philippine president's trial
-  over drug-war crimes opens in The Hague.
-- Also today: Trump seeks a $1.5 trillion military budget, the Epstein files
-  bill heads to Trump's desk, the US Supreme Court weighs bans on AR-15
-  rifles, hundreds feared dead in a boat incident off Mauritania, and India
-  passes the delimitation bill.
+- **Duterte trial resumes in The Hague** — the former Philippine president's
+  drug-war trial continues into its fourth day; Nobel laureate Maria Ressa
+  has testified.
+- Also today: OpenAI reverses its Cursor cutoff in a new SpaceX deal, Google
+  to invest $17B in a Georgia data centre, New Mexico sues Musk's xAI over
+  Grok, the UK Parliament bans smart glasses, and the world's largest
+  wildlife bridge opens in Los Angeles.
 
 ## Run it
 
